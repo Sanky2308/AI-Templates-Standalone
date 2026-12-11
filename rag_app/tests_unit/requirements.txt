@@ -1,0 +1,4 @@
+pytest==9.1.1
+jsonschema==4.25.1
+python-dotenv==1.2.1
+toon_format==0.9.0b1

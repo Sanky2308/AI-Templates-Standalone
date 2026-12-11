@@ -1,0 +1,4 @@
+test_id,example_id,pipeline_name,product_type,success,error,tags,latency_ms,grits_con,grits_trm_composite,structural_consistency,table_record_match,table_record_match_perfect,tables_actual,tables_expected,tables_paired,tables_unmatched_expected,tables_unmatched_pred,tables_unparseable_pred
+table/222876fb_page22,table/222876fb_page22,poc_llamaparse_parse,parse,True,,"table,easy",81057.0,0.9987421383647799,0.9993710691823899,1.0,1.0,1.0,1.0,1.0,1.0,0.0,0.0,0.0
+table/SERFF_Interstate_random_pages 1_page276,table/SERFF_Interstate_random_pages 1_page276,poc_llamaparse_parse,parse,True,,"table,easy",22839.0,0.9411764705882353,0.47058823529411764,1.0,0.0,0.0,1.0,1.0,1.0,0.0,0.0,0.0
+table/SERFF_TX_random_pages 1_page1299,table/SERFF_TX_random_pages 1_page1299,poc_llamaparse_parse,parse,True,,"table,easy",27962.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.0,0.0,0.0

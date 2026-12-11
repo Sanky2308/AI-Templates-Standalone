@@ -1,0 +1,7 @@
+cohere
+numpy
+pdf2image
+llama-cloud
+langchain-text-splitters
+Pillow
+python-dotenv

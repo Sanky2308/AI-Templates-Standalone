@@ -1,0 +1,59 @@
+[
+  {
+    "tier": 1,
+    "number": 1,
+    "question": "Who is the City Manager of Toronto as of the 2024 Annual Financial Report?",
+    "answer": "Based on the 2024 Annual Financial Report document I have access to, I can see there is \"A Message from the City Manager\"[0,1,2] section (page 4)[0] that begins with \"I am pleased to present the City of Toronto's 2024 Annual Financial Report.\"[1,2] However, the specific name of the City Manager is n",
+    "faithfulness": 1.0,
+    "faithfulness_reason": "The answer accurately reflects the context: it states that the City Manager's name is not visible in the provided snippets and that the full document would be needed to identify it. No unsupported claims are made.",
+    "relevance": 0.2,
+    "relevance_reason": "The answer does not provide the name of the City Manager as requested; it only explains that the name is not visible in the available document snippets, so it fails to directly address the question.",
+    "agent_status": "Response generated.",
+    "query_time_s": 6.77,
+    "metrics": {
+      "guardrails": "PASSED",
+      "agent_plan": [
+        "Intent: Technical",
+        "Search Term: Toronto 2024 Annual Financial Report City Manager name page 4",
+        "Context Retrieved"
+      ],
+      "total_time_s": 2.037,
+      "retrieval_time_s": 0.105,
+      "rerank_time_s": 0.167,
+      "candidates_retrieved": 15,
+      "chunks_after_rerank": 5,
+      "cache_hit": false,
+      "generation_time_s": 1.765
+    }
+  },
+  {
+    "tier": 1,
+    "number": 2,
+    "question": "What credit rating did S&P Global assign to the City of Toronto in 2024?",
+    "answer": "I don't have access to real-time credit rating information or the ability to browse the internet to verify the current S&P Global rating for the City of Toronto in 2024. \n\nFor the most accurate and up-to-date information about the City of Toronto's credit rating from S&P Global in 2024, I'd recommen",
+    "faithfulness": 1.0,
+    "faithfulness_reason": "The answer accurately reflects the context by stating the lack of access to real-time rating information and providing the same recommendations for obtaining the rating. No unsupported claims are made.",
+    "relevance": 0.0,
+    "relevance_reason": "The answer does not provide the requested credit rating information and instead offers general advice on where to find it, thus failing to directly address the question.",
+    "agent_status": "Response generated.",
+    "query_time_s": 8.75,
+    "metrics": {
+      "guardrails": "PASSED",
+      "agent_plan": [
+        "Intent: Conversational/Memory",
+        "Retrieval: Skipped"
+      ],
+      "total_time_s": 1.144,
+      "generation_time_s": 1.144
+    }
+  },
+  {
+    "tier": 1,
+    "number": 3,
+    "question": "How many new electric vehicle chargers did the City add to its corporate charging network in 2024?",
+    "answer": "ERROR",
+    "faithfulness": 0.0,
+    "relevance": 0.0,
+    "error": "500 Server Error: Internal Server Error for url: http://localhost:8000/api/query"
+  }
+]

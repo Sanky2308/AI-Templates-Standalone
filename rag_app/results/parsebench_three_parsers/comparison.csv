@@ -1,0 +1,4 @@
+pipeline,documents,successful,grits_content,grits_composite,structural_consistency,table_record_match,table_record_match_perfect,average_latency_ms
+poc_cohere_parse,3,3,0.9738,0.7786,1.0,0.5833,0.3333,8256.3
+poc_llamaparse_parse,3,3,0.9800,0.8233,1.0,0.6667,0.6667,43952.7
+poc_docling_parse,3,3,0.7511,0.7089,1.0,0.6667,0.6667,14357.3

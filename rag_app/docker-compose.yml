@@ -1,0 +1,58 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: rag_postgres
+    ports:
+      - "5433:5432"
+    environment:
+      - POSTGRES_USER=${POSTGRES_USER:-rag_user}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-rag_password}
+      - POSTGRES_DB=${POSTGRES_DB:-rag_db}
+    volumes:
+      - ./postgres_data:/var/lib/postgresql/data
+
+  backend:
+    build: ./backend
+    container_name: rag_backend
+    ports:
+      - "8000:8000"
+    environment:
+      - COHERE_API_KEY=${COHERE_API_KEY}
+      - LLAMA_CLOUD_API_KEY=${LLAMA_CLOUD_API_KEY}
+      - GROQ_API_KEY=${GROQ_API_KEY}
+      - PG_CONN_STRING=postgresql://rag_user:rag_password@postgres:5432/rag_db
+      - LOGFIRE_TOKEN=${LOGFIRE_TOKEN}
+      - BENCHMARK_OUTPUT_DIR=/app/benchmarks/output
+      - EXTRACTION_INPUT_TOKEN_BUDGET=3000
+      - EXTRACTION_MAX_PAGES_PER_BATCH=4
+      - EXTRACTION_BATCH_CONCURRENCY=1
+      - EXTRACTION_BATCH_ATTEMPTS=2
+      - EXTRACTION_MAX_SCHEMA_BYTES=2097152
+      - EXTRACTION_COHERE_SCHEMA_COMPACT_THRESHOLD_BYTES=131072
+      - COHERE_REQUEST_TIMEOUT_S=600
+      - COHERE_PARSE_TIMEOUT_S=180
+    volumes:
+      - ./backend/uploads:/app/uploads
+      - ./backend/output:/app/output
+      - ./backend/main.py:/app/main.py
+      - ./backend/app:/app/app
+      - ./benchmarks/output:/app/benchmarks/output:ro
+      - docling_cache:/home/appuser/.cache
+    depends_on:
+      - postgres
+    command: ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
+
+  frontend:
+    build: ./frontend
+    container_name: rag_frontend
+    ports:
+      - "8501:8501"
+    environment:
+      - API_BASE_URL=http://backend:8000/api
+    volumes:
+      - ./frontend/app.py:/app/app.py
+    depends_on:
+      - backend
+
+volumes:
+  docling_cache:

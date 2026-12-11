@@ -1,0 +1,118 @@
+<mxfile host="65bd71144e">
+    <diagram name="RAG Architecture" id="rag-architecture">
+        <mxGraphModel dx="1940" dy="1032" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" background="#ffffff" math="0" shadow="1">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="src" value="Data Sources&#10;PDF, PPTX, DOCX" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=11;" parent="1" vertex="1">
+                    <mxGeometry x="60" y="20" width="180" height="55" as="geometry"/>
+                </mxCell>
+                <mxCell id="ingest_group" value="Document Ingestion" style="swimlane;startSize=28;fillColor=#fff2cc;strokeColor=#d6b656;html=1;fontStyle=1;fontSize=11;" parent="1" vertex="1">
+                    <mxGeometry x="30" y="115" width="240" height="190" as="geometry"/>
+                </mxCell>
+                <mxCell id="parse" value="Document Parsing&#10;Cohere Parse / LlamaParse&#10;(Tables, Text, Metadata)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" parent="ingest_group" vertex="1">
+                    <mxGeometry x="20" y="38" width="200" height="55" as="geometry"/>
+                </mxCell>
+                <mxCell id="chunk" value="Chunking&#10;Recursive Text Splitting" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;" parent="ingest_group" vertex="1">
+                    <mxGeometry x="20" y="108" width="200" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="e2" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;" parent="ingest_group" source="parse" target="chunk" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="embed_doc" value="Document Embedding&#10;Cohere embed-v4.0" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;" parent="1" vertex="1">
+                    <mxGeometry x="50" y="340" width="200" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="pgvector" value="pgvector (PostgreSQL)&#10;HNSW Index + GIN FTS Index" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" parent="1" vertex="1">
+                    <mxGeometry x="60" y="430" width="180" height="65" as="geometry"/>
+                </mxCell>
+                <mxCell id="user" value="User Query" style="rounded=1;dashed=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;fontStyle=2;fontSize=11;" parent="1" vertex="1">
+                    <mxGeometry x="430" y="20" width="160" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="guard" value="NeMo Guardrails Gate&#10;(Blocks off-topic / jailbreak)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;fontSize=10;" parent="1" vertex="1">
+                    <mxGeometry x="400" y="110" width="220" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="planner" value="LangGraph Planner&#10;Conversational vs Technical?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;" parent="1" vertex="1">
+                    <mxGeometry x="405" y="195" width="210" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="retrieval_group" value="Retrieval Stage" style="swimlane;startSize=28;fillColor=#fff2cc;strokeColor=#d6b656;html=1;fontStyle=1;fontSize=11;" parent="1" vertex="1">
+                    <mxGeometry x="370" y="315" width="290" height="230" as="geometry"/>
+                </mxCell>
+                <mxCell id="cache" value="Semantic Cache Check&#10;(cosine sim ≥ 0.85 → skip DB)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=10;" parent="retrieval_group" vertex="1">
+                    <mxGeometry x="20" y="35" width="250" height="45" as="geometry"/>
+                </mxCell>
+                <mxCell id="qembed" value="Query Embedding&#10;Cohere embed-v4.0" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;" parent="retrieval_group" vertex="1">
+                    <mxGeometry x="20" y="95" width="110" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="fts" value="FTS (tsvector)&#10;Keyword Search" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" parent="retrieval_group" vertex="1">
+                    <mxGeometry x="150" y="95" width="120" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="rrf" value="RRF Fusion&#10;(Gather &amp; Combine Chunks)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" parent="retrieval_group" vertex="1">
+                    <mxGeometry x="20" y="163" width="250" height="45" as="geometry"/>
+                </mxCell>
+                <mxCell id="e8" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;" parent="retrieval_group" source="cache" target="qembed" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e8b" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;" parent="retrieval_group" source="cache" target="fts" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e9" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;" parent="retrieval_group" source="qembed" target="rrf" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e9b" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;" parent="retrieval_group" source="fts" target="rrf" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="rerank" value="Reranker&#10;Cohere Rerank v3 → Top-5" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;" parent="1" vertex="1">
+                    <mxGeometry x="390" y="575" width="250" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="gen_group" value="Generation Stage" style="swimlane;startSize=28;fillColor=#fff2cc;strokeColor=#d6b656;html=1;fontStyle=1;fontSize=11;" parent="1" vertex="1">
+                    <mxGeometry x="370" y="660" width="290" height="145" as="geometry"/>
+                </mxCell>
+                <mxCell id="llm" value="LLM Synthesis&#10;Cohere command-a-plus&#10;(with citations)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;" parent="gen_group" vertex="1">
+                    <mxGeometry x="20" y="35" width="250" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="outguard" value="NeMo Output Guardrails" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;" parent="gen_group" vertex="1">
+                    <mxGeometry x="20" y="95" width="250" height="38" as="geometry"/>
+                </mxCell>
+                <mxCell id="e12" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;" parent="gen_group" source="llm" target="outguard" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="answer" value="Cited Answer" style="rounded=1;dashed=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;fontStyle=2;fontSize=11;" parent="1" vertex="1">
+                    <mxGeometry x="440" y="830" width="150" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="e1" value="Raw documents" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=9;fontStyle=2;" parent="1" source="src" target="ingest_group" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e3" value="Text chunks" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=9;fontStyle=2;" parent="1" source="ingest_group" target="embed_doc" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e4" value="Vector embeddings" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=9;fontStyle=2;" parent="1" source="embed_doc" target="pgvector" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e5" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;" parent="1" source="user" target="guard" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e6" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;" parent="1" source="guard" target="planner" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e7" value="Technical" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=9;fontStyle=2;" parent="1" source="planner" target="retrieval_group" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e7b" value="Conversational" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=9;fontStyle=2;dashed=1;" parent="1" source="planner" target="gen_group" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e10" value="Top-K context" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=9;fontStyle=2;" parent="1" source="retrieval_group" target="rerank" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e11" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;" parent="1" source="rerank" target="gen_group" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e13" value="Safe, cited answer" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=9;fontStyle=2;" parent="1" source="gen_group" target="answer" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="evec" value="Vector search" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=9;fontStyle=2;dashed=1;strokeColor=#6c8ebf;" parent="1" source="pgvector" target="qembed" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>
